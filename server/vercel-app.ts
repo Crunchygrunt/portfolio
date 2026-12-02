@@ -1,6 +1,7 @@
 import express, { type Express } from "express";
 import { validateContactSubmission } from "./contact.js";
 import { publicPlatformScript } from "./_core/publicConfig.js";
+import path from "node:path";
 
 /** Register only the HTTP endpoints used by the public portfolio on Vercel. */
 export function registerVercelRoutes(app: Express) {
@@ -14,6 +15,10 @@ export function registerVercelRoutes(app: Express) {
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
+  app.get("/", (_req, res) => {
+  res.sendFile(path.join(process.cwd(), "public", "index.html"));
+  });
+  
   app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
 
   app.post("/api/contact", (req, res) => {
