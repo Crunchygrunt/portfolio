@@ -1,5 +1,4 @@
 import express, { type Express } from "express";
-import { publicPlatformScript } from "./_core/publicConfig";
 import { validateContactSubmission } from "./contact.js";
 import { publicPlatformScript } from "./_core/publicConfig.js";
 
