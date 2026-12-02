@@ -1,6 +1,8 @@
 import express, { type Express } from "express";
 import { validateContactSubmission } from "./contact";
 import { publicPlatformScript } from "./_core/publicConfig";
+import { validateContactSubmission } from "./contact.js";
+import { publicPlatformScript } from "./_core/publicConfig.js";
 
 /** Register only the HTTP endpoints used by the public portfolio on Vercel. */
 export function registerVercelRoutes(app: Express) {

@@ -1,5 +1,5 @@
 import express from "express";
-import { registerVercelRoutes } from "./server/vercel-app";
+import { registerVercelRoutes } from "./server/vercel-app.js";
 
 const app = express();
 registerVercelRoutes(app);
